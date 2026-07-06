@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  /* --- Color tokens (matched to XLChess brand) --- */
+  --color-ink-950: #0a0d24;
+  --color-ink-900: #0f1330;
+  --color-ink-800: #171c42;
+  --color-ink-700: #232a5c;
+
+  --color-brand-300: #b3aefc;
+  --color-brand-400: #9b8ff9;
+  --color-brand-500: #7c6bf0;
+  --color-brand-600: #6952e0;
+
+  --color-board-light: #eeeed2;
+  --color-board-dark: #6e8a5e;
+  --color-board-highlight: #f5e04a;
+
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-ink-950);
+    font-family: var(--font-body);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-300);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
