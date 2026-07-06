@@ -1,114 +1,88 @@
-# XLChess — Hero Section
+# XLChess Hero Section
 
-A recreation-and-improvement of the [xlchess.com](https://xlchess.com) homepage
-hero section, built for the Full-Stack Web Developer technical assessment.
+This is my submission for the Stage 2 assessment — a rebuild of the hero
+section from xlchess.com.
 
-**Live demo:** _add your Vercel URL here after deploying_
-**Repository:** _add your GitHub URL here_
+**Live demo:** https://xlchess-hero-seven.vercel.app
+**Repo:** https://github.com/garvitt14/xlchess-hero
 
-## Approach
+## What I did
 
-I chose **Option 2 — Improve**. The layout, copy, and palette closely follow
-the original hero (logo, headline, subheading, description, CTA, and the
-animated chessboard demo on the right), but the chessboard itself is upgraded
-from a static-looking mock into an actually-correct chess engine replay:
+I went with the "improve" option instead of a pixel-for-pixel clone. I kept
+the layout and branding basically the same (logo, headline, the purple/navy
+color scheme, the CTA button, chessboard on the right) but I wanted the
+chessboard to actually be doing something real instead of just looking like
+an animation.
 
-- The demo autoplays a real, verified historical game — **the Evergreen Game**
-  (Anderssen vs. Dufresne, Berlin 1852) — using [`chess.js`](https://github.com/jhlywe/chess.js)
-  to validate every move as it's played, rather than just animating hardcoded
-  piece positions.
-- The board highlights the from/to squares of the last move and flags the
-  king when in check, then loops back to the start after checkmate.
+So instead of hardcoding piece positions and moving them around, I used
+`chess.js` to actually play through a real game move by move — the
+Evergreen Game (Anderssen vs Dufresne, 1852), which is one of the more
+famous games in chess history. Every move gets validated as it plays, the
+last move gets highlighted, and it flags check/checkmate properly. When it
+reaches mate it pauses for a bit then resets and loops.
 
-## Tech stack
+## Stack
 
-- **React 19 + Vite** — component-driven UI, fast dev/build.
-- **Tailwind CSS v4** (via `@tailwindcss/vite`) — utility styling, with a small
-  `@theme` token layer in `src/index.css` for the brand's colors, fonts, and
-  focus/reduced-motion behavior, so those choices live in one place instead of
-  being repeated across components.
-- **chess.js** — legal move validation and board-state representation for the
-  live demo, instead of hand-rolled/fake animation logic.
+- React + Vite
+- Tailwind v4
+- chess.js for the actual game logic
 
-## Project structure
+Didn't see a need for anything heavier than this for a single hero section.
+
+## How it's organized
 
 ```
 src/
   components/
-    Hero/
-      Hero.jsx        # Section layout: copy, CTA, composes ChessDemo
-      Logo.jsx        # Brand mark
-    ChessDemo/
-      ChessDemo.jsx   # Wires the autoplay hook to board + panel
-      ChessBoard.jsx  # 8x8 grid, purely presentational
-      Square.jsx      # Single square (shade, highlight, coordinates)
-      Piece.jsx       # Single piece glyph, color/type aware
-      GamePanel.jsx   # Label, moves-left counter, autoplay status
+    Hero/           -> headline, copy, CTA, layout
+    ChessDemo/       -> board, squares, pieces, the info panel under the board
   hooks/
-    useAutoplayGame.js # Steps chess.js through a move list on a timer
+    useAutoplayGame.js  -> steps through the move list on a timer
   data/
-    evergreenGame.js   # SAN move list + game metadata (data, not logic)
+    evergreenGame.js    -> just the move list + game name, kept separate from logic
 ```
 
-Board/game logic (`useAutoplayGame`) is separated from rendering
-(`ChessBoard`/`Square`/`Piece`), and the game data itself lives in its own
-file — so swapping in a different historical game, or wiring the board up to
-a live backend later, only touches one file each.
+I split it this way mainly so the board rendering doesn't know anything
+about game logic, and the game logic doesn't know anything about rendering.
+If I wanted to swap in a different game or make the board interactive later,
+I'd only be touching one or two files.
 
-## Design decisions
+## A few notes / things I assumed
 
-- **Faithful palette, not a reinvention.** Since this is an existing brand
-  with an established visual identity (deep navy/indigo, a specific violet
-  accent, a knight wordmark), the improvement budget was spent on interaction
-  quality rather than redesigning the brand.
-- **Unicode glyphs for pieces** instead of image sprites: crisp at any size,
-  zero extra asset requests, and trivially recolorable — a reasonable
-  trade-off given the piece set never needs custom art direction here.
-- **`prefers-reduced-motion` respected globally** (see `src/index.css`), and
-  all interactive elements have a visible focus ring.
-
-## Assumptions
-
-- The original site's hero background pattern (faint watermark shapes) is
-  approximated rather than pixel-matched, since the exact asset wasn't
-  extractable from a screenshot.
-- The "Play" CTA links to `#play` as a placeholder, since there's no real
-  destination route in scope for this task.
-- Exact brand hex values were estimated from screenshots rather than a design
-  file; documented as CSS variables in `src/index.css` so they're a one-line
-  fix if the real brand tokens differ.
+- I couldn't extract the exact background watermark graphic from the
+  original site, so I approximated it instead of trying to match pixel by
+  pixel.
+- The "Play" button doesn't go anywhere real (`#play`) since there's no
+  actual destination for it in this task.
+- I eyeballed the exact hex colors from screenshots rather than having
+  access to a real design file, so they might be slightly off from the
+  actual brand colors.
 
 ## Trade-offs
 
-- The board replays a fixed, scripted game rather than being fully
-  interactive (drag-to-move). Real move validation via `chess.js` was
-  prioritized over interactivity, since the original hero's board is also a
-  passive showcase, not a play area.
-- No test suite included, given the scope and time-box of the assessment;
-  see "What I'd improve" below.
+The board isn't interactive (you can't move pieces yourself) — it's a
+scripted replay, same as the original site's demo seemed to be. I chose to
+put my time into making the replay logic actually correct rather than
+building out interactivity that wasn't really the point of this task.
 
-## What I'd improve with more time
+Also didn't write tests for this, just given the time box on the
+assessment.
 
-- Unit tests for `useAutoplayGame` (verifying move sequencing, check/mate
-  detection, and loop/reset behavior) and a visual regression test for the
-  board.
-- Let the visitor pause/step through the game manually (the `chess.js`
-  instance already supports `undo()`, so this is mostly a UI addition).
-- Preload/self-host the display font instead of a Google Fonts request, to
-  remove a render-blocking network dependency.
-- Add a second, faster "reduced" board rendering for very small screens
-  (< 340px) where the current scaling gets tight.
+## If I had more time
 
-## Setup & installation
+- Would add tests around the autoplay hook (move sequencing, checkmate
+  detection, the reset/loop behavior)
+- Would let people pause/step through moves manually instead of just
+  watching it autoplay
+- Self-host the font instead of pulling from Google Fonts
+- Tighten up the board sizing on very small phone screens
+
+## Running it locally
 
 ```bash
-git clone <your-repo-url>
-cd xlchess-hero
 npm install
-npm run dev       # starts a local dev server (Vite)
-npm run build     # production build to dist/
-npm run preview   # preview the production build locally
+npm run dev
 ```
 
-No environment variables or backend services are required — this is a
-static front-end deliverable.
+Build for production with `npm run build`. No env vars or backend needed,
+it's just a static frontend.
