@@ -68,14 +68,7 @@ building out interactivity that wasn't really the point of this task.
 Also didn't write tests for this, just given the time box on the
 assessment.
 
-## If I had more time
 
-- Would add tests around the autoplay hook (move sequencing, checkmate
-  detection, the reset/loop behavior)
-- Would let people pause/step through moves manually instead of just
-  watching it autoplay
-- Self-host the font instead of pulling from Google Fonts
-- Tighten up the board sizing on very small phone screens
 
 ## Running it locally
 
